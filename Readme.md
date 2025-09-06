@@ -371,3 +371,5 @@ For questions or suggestions, please open an issue or contact the development te
   <img src="https://img.shields.io/badge/AI%20Powered-Machine%20Learning-brightgreen?style=for-the-badge" alt="AI Powered">
   <img src="https://img.shields.io/badge/Status-Production%20Ready-success?style=for-the-badge" alt="Production Ready">
 </div>
+
+- Muhammad Atif LAtif
