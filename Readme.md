@@ -293,50 +293,81 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 📞 Contact
 
+For questions or suggestions, please open an issue or contact the development team.
 
-# About the Author
+## 👨‍💻 About the Author
 
-<div style="background-color: #f8f9fa; border-left: 5px solid #28a745; padding: 20px; margin-bottom: 20px; border-radius: 5px;">
-  <h2 style="color: #28a745; margin-top: 0; font-family: 'Poppins', sans-serif;">Muhammad Atif Latif</h2>
-  <p style="font-size: 16px; color: #495057;">Data Scientist & Machine Learning Engineer</p>
+<div align="center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; margin: 20px 0; border-radius: 15px; color: white;">
+  <img src="https://img.shields.io/badge/AI%20Engineer-Muhammad%20Atif%20Latif-blue?style=for-the-badge&logo=artificial-intelligence" alt="AI Engineer Badge" style="margin-bottom: 15px;">
   
-  <p style="font-size: 15px; color: #6c757d; margin-top: 15px;">
-    Passionate about building AI solutions that solve real-world problems. Specialized in machine learning, 
-    deep learning, and data analytics with experience implementing production-ready models.
+  <h2 style="margin: 15px 0 10px 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-weight: 600;">Muhammad Atif Latif</h2>
+  
+  <p style="font-size: 18px; margin: 10px 0; font-weight: 500; color: #f8f9fa;">
+    🚀 Data Scientist & Machine Learning Engineer
+  </p>
+  
+  <p style="font-size: 16px; line-height: 1.6; margin: 20px auto; max-width: 600px; color: #e9ecef;">
+    Passionate about transforming data into actionable insights and building intelligent systems that solve real-world challenges. 
+    Specialized in end-to-end ML pipeline development, from data preprocessing to production deployment.
+  </p>
+  
+  <div style="margin-top: 20px;">
+    <span style="background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 25px; margin: 5px; display: inline-block; font-size: 14px;">🤖 Machine Learning</span>
+    <span style="background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 25px; margin: 5px; display: inline-block; font-size: 14px;">🧠 Deep Learning</span>
+    <span style="background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 25px; margin: 5px; display: inline-block; font-size: 14px;">📊 Data Analytics</span>
+    <span style="background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 25px; margin: 5px; display: inline-block; font-size: 14px;">🌐 MLOps</span>
+  </div>
+</div>
+
+## 🌐 Connect & Collaborate
+
+<div align="center">
+
+### Let's Build Something Amazing Together!
+
+[![GitHub](https://img.shields.io/badge/GitHub-Follow%20Me-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/m-Atif-Latif)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/muhammad-atif-latif-13a171318)
+[![Kaggle](https://img.shields.io/badge/Kaggle-Compete-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)](https://www.kaggle.com/matiflatif)
+[![X](https://img.shields.io/badge/X-Follow-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/mianatif5867)
+[![Instagram](https://img.shields.io/badge/Instagram-Follow-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/its_atif_ai/)
+[![Email](https://img.shields.io/badge/Email-Let's%20Talk-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:muhammadatiflatif67@gmail.com)
+</div>
+
+---
+
+<div align="center" style="margin: 40px 0;">
+  <h3 style="color: #2c3e50; margin-bottom: 15px;">📈 My Mission</h3>
+  <p style="font-size: 16px; color: #34495e; max-width: 700px; margin: 0 auto; line-height: 1.8;">
+    <em>"Bridging the gap between cutting-edge research and practical applications. 
+    Every line of code is a step towards a more intelligent and automated future."</em>
   </p>
 </div>
 
-## Connect With Me
-
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
-  <a href="https://github.com/m-Atif-Latif" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-Follow-212121?style=for-the-badge&logo=github" alt="GitHub">
-  </a>
-  <a href="https://www.kaggle.com/matiflatif" target="_blank">
-    <img src="https://img.shields.io/badge/Kaggle-Profile-20BEFF?style=for-the-badge&logo=kaggle" alt="Kaggle">
-  </a>
-  <a href="https://www.linkedin.com/in/muhammad-atif-latif-13a171318" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin" alt="LinkedIn">
-  </a>
-  <a href="https://x.com/mianatif5867" target="_blank">
-    <img src="https://img.shields.io/badge/Twitter-Follow-1DA1F2?style=for-the-badge&logo=twitter" alt="Twitter">
-  </a>
-  <a href="https://www.instagram.com/its_atif_ai/" target="_blank">
-    <img src="https://img.shields.io/badge/Instagram-Follow-E4405F?style=for-the-badge&logo=instagram" alt="Instagram">
-  </a>
-  <a href="mailto:muhammadatiflatif67@gmail.com">
-    <img src="https://img.shields.io/badge/Email-Contact-D14836?style=for-the-badge&logo=gmail" alt="Email">
-  </a>
+<div align="center" style="background-color: #f8f9fa; padding: 25px; border-radius: 10px; margin: 30px 0; border: 2px solid #e9ecef;">
+  <h4 style="color: #495057; margin-bottom: 15px;">💡 Open for Collaboration</h4>
+  <p style="color: #6c757d; font-size: 15px; margin: 10px 0;">
+    <strong>Research Projects</strong> • <strong>Industry Applications</strong> • <strong>Open Source Contributions</strong> • <strong>Knowledge Sharing</strong>
+  </p>
+  <p style="color: #6c757d; font-size: 14px; margin-top: 15px;">
+    Feel free to reach out if you have interesting projects, ideas, or just want to discuss the latest in AI/ML!
+  </p>
 </div>
 
 ---
 
-<div style="font-size: 14px; color: #6c757d; text-align: center; margin-top: 20px;">
-  Thank you for reviewing this notebook on Linear Regression and Advanced Model Comparison.
-  <br>
-  Feel free to reach out if you have any questions or suggestions!
+<div align="center" style="padding: 20px 0;">
+  <p style="color: #7f8c8d; font-size: 14px; margin: 10px 0;">
+    ⭐ <strong>If you found this project helpful, please consider giving it a star!</strong> ⭐
+  </p>
+  <p style="color: #95a5a6; font-size: 12px; margin-top: 15px;">
+    Thank you for exploring this project. Your feedback and contributions are always welcome!
+  </p>
 </div>
 
 ---
 
-⭐ **Star this repository if you found it helpful!**
+<div align="center">
+  <img src="https://img.shields.io/badge/Made%20with-❤️%20and%20Python-red?style=for-the-badge" alt="Made with Love">
+  <img src="https://img.shields.io/badge/AI%20Powered-Machine%20Learning-brightgreen?style=for-the-badge" alt="AI Powered">
+  <img src="https://img.shields.io/badge/Status-Production%20Ready-success?style=for-the-badge" alt="Production Ready">
+</div>
