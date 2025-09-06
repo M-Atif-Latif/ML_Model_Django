@@ -1,0 +1,309 @@
+{% extends 'ml_app/base.html' %}
+
+{% block title %}Tip Prediction - Predict{% endblock %}
+
+{% block content %}
+<div class="predict-header text-center text-white py-4">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center bg-transparent">
+                <li class="breadcrumb-item">
+                    <a href="{% url 'ml_app:home' %}" class="text-light">
+                        <i class="fas fa-home me-1"></i>Home
+                    </a>
+                </li>
+                <li class="breadcrumb-item active text-light" aria-current="page">
+                    <i class="fas fa-chart-line me-1"></i>Predict Tip
+                </li>
+            </ol>
+        </nav>
+        <h1 class="display-5 fw-bold mb-2">
+            <i class="fas fa-calculator me-3"></i>
+            Tip Prediction Calculator
+        </h1>
+        <p class="lead mb-0">Enter your dining details for an accurate tip recommendation</p>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card prediction-card">
+                <div class="card-header">
+                    <h3 class="mb-0 text-center">
+                        <i class="fas fa-magic me-3"></i>
+                        AI-Powered Tip Calculator
+                    </h3>
+                    <p class="mb-0 mt-2 text-center">Fill in the details below to get your personalized tip recommendation</p>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" id="tipForm">
+                        {% csrf_token %}
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="{{ form.total_bill.id_for_label }}" class="form-label">
+                                        <i class="fas fa-dollar-sign feature-icon"></i>
+                                        {{ form.total_bill.label }}
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        {{ form.total_bill }}
+                                    </div>
+                                    {% if form.total_bill.errors %}
+                                        <div class="text-danger small mt-1">{{ form.total_bill.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="{{ form.size.id_for_label }}" class="form-label">
+                                        <i class="fas fa-users feature-icon"></i>
+                                        {{ form.size.label }}
+                                    </label>
+                                    {{ form.size }}
+                                    {% if form.size.errors %}
+                                        <div class="text-danger small mt-1">{{ form.size.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="{{ form.sex.id_for_label }}" class="form-label">
+                                        <i class="fas fa-user feature-icon"></i>
+                                        {{ form.sex.label }}
+                                    </label>
+                                    {{ form.sex }}
+                                    {% if form.sex.errors %}
+                                        <div class="text-danger small mt-1">{{ form.sex.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="{{ form.smoker.id_for_label }}" class="form-label">
+                                        <i class="fas fa-smoking feature-icon"></i>
+                                        {{ form.smoker.label }}
+                                    </label>
+                                    {{ form.smoker }}
+                                    {% if form.smoker.errors %}
+                                        <div class="text-danger small mt-1">{{ form.smoker.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="{{ form.day.id_for_label }}" class="form-label">
+                                        <i class="fas fa-calendar-day feature-icon"></i>
+                                        {{ form.day.label }}
+                                    </label>
+                                    {{ form.day }}
+                                    {% if form.day.errors %}
+                                        <div class="text-danger small mt-1">{{ form.day.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="{{ form.time.id_for_label }}" class="form-label">
+                                        <i class="fas fa-clock feature-icon"></i>
+                                        {{ form.time.label }}
+                                    </label>
+                                    {{ form.time }}
+                                    {% if form.time.errors %}
+                                        <div class="text-danger small mt-1">{{ form.time.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-predict btn-lg">
+                                <i class="fas fa-chart-line me-2"></i>
+                                Calculate Tip Prediction
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="mt-5">
+                        <div class="row text-center">
+                            <div class="col-md-4">
+                                <div class="info-card p-3">
+                                    <i class="fas fa-brain fa-2x text-primary mb-2"></i>
+                                    <h6>Machine Learning</h6>
+                                    <small class="text-muted">XGBoost Algorithm</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="info-card p-3">
+                                    <i class="fas fa-chart-bar fa-2x text-success mb-2"></i>
+                                    <h6>High Accuracy</h6>
+                                    <small class="text-muted">Real Data Trained</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="info-card p-3">
+                                    <i class="fas fa-lightning-bolt fa-2x text-warning mb-2"></i>
+                                    <h6>Fast Results</h6>
+                                    <small class="text-muted">Instant Predictions</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .predict-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        margin-top: -2rem;
+        padding-top: 4rem;
+    }
+    
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: "›";
+        color: rgba(255, 255, 255, 0.7);
+    }
+    
+    .breadcrumb-item a {
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+    
+    .breadcrumb-item a:hover {
+        color: #fff !important;
+    }
+    
+    .prediction-card {
+        margin-top: -2rem;
+        position: relative;
+        z-index: 10;
+    }
+    
+    .prediction-card .card-header {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        color: white;
+        border-radius: 15px 15px 0 0 !important;
+        text-align: center;
+        padding: 2rem;
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .input-group-text {
+        background: #667eea;
+        color: white;
+        border: none;
+        font-weight: bold;
+    }
+    
+    .btn-predict {
+        background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+        border: none;
+        border-radius: 50px;
+        padding: 1rem 3rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s;
+        box-shadow: 0 8px 25px rgba(238, 90, 36, 0.3);
+        color: white;
+    }
+    
+    .btn-predict:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(238, 90, 36, 0.4);
+        background: linear-gradient(45deg, #ee5a24, #ff6b6b);
+        color: white;
+    }
+    
+    .info-card {
+        background: rgba(102, 126, 234, 0.05);
+        border-radius: 15px;
+        transition: all 0.3s;
+        border: 1px solid rgba(102, 126, 234, 0.1);
+    }
+    
+    .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Enhanced form validation
+    const form = document.getElementById('tipForm');
+    const inputs = form.querySelectorAll('input, select');
+    
+    // Add loading state to submit button
+    form.addEventListener('submit', function(e) {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Calculating...';
+        submitBtn.disabled = true;
+        
+        // Validate form
+        let isValid = true;
+        inputs.forEach(input => {
+            if (input.type === 'number' && parseFloat(input.value) <= 0) {
+                input.classList.add('is-invalid');
+                isValid = false;
+            } else if (input.value === '' && input.required) {
+                input.classList.add('is-invalid');
+                isValid = false;
+            } else {
+                input.classList.remove('is-invalid');
+            }
+        });
+        
+        if (!isValid) {
+            e.preventDefault();
+            submitBtn.innerHTML = '<i class="fas fa-chart-line me-2"></i>Calculate Tip Prediction';
+            submitBtn.disabled = false;
+        }
+    });
+    
+    // Real-time validation
+    inputs.forEach(input => {
+        input.addEventListener('input', function() {
+            if (this.type === 'number' && parseFloat(this.value) > 0) {
+                this.classList.remove('is-invalid');
+            } else if (this.value !== '' && this.value !== '0') {
+                this.classList.remove('is-invalid');
+            }
+        });
+    });
+    
+    // Add smooth animations
+    const formGroups = document.querySelectorAll('.form-group');
+    formGroups.forEach((group, index) => {
+        group.style.opacity = '0';
+        group.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            group.style.transition = 'all 0.5s ease';
+            group.style.opacity = '1';
+            group.style.transform = 'translateY(0)';
+        }, index * 100);
+    });
+});
+</script>
+{% endblock %}

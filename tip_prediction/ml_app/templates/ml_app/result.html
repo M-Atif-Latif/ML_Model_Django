@@ -1,0 +1,205 @@
+{% extends 'ml_app/base.html' %}
+
+{% block title %}Tip Prediction - Result{% endblock %}
+
+{% block content %}
+<div class="predict-header text-center text-white py-4">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center bg-transparent">
+                <li class="breadcrumb-item">
+                    <a href="{% url 'ml_app:home' %}" class="text-light">
+                        <i class="fas fa-home me-1"></i>Home
+                    </a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="{% url 'ml_app:predict' %}" class="text-light">
+                        <i class="fas fa-chart-line me-1"></i>Predict
+                    </a>
+                </li>
+                <li class="breadcrumb-item active text-light" aria-current="page">
+                    <i class="fas fa-trophy me-1"></i>Results
+                </li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+    <div class="col-lg-8">
+        {% if prediction %}
+        <div class="card">
+            <div class="card-header">
+                <h2 class="mb-0">
+                    <i class="fas fa-trophy me-3"></i>
+                    Prediction Results
+                </h2>
+            </div>
+            <div class="card-body p-4">
+                <div class="prediction-result">
+                    <h3 class="mb-3">
+                        <i class="fas fa-dollar-sign me-2"></i>
+                        Predicted Tip: ${{ prediction.tip_amount }}
+                    </h3>
+                    <p class="mb-0 fs-5">
+                        <i class="fas fa-percentage me-2"></i>
+                        That's {{ prediction.tip_percentage }}% of your total bill
+                    </p>
+                </div>
+                
+                <div class="mt-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Your Input Summary
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <strong><i class="fas fa-dollar-sign me-2 text-primary"></i>Total Bill:</strong>
+                                ${{ form_data.total_bill }}
+                            </div>
+                            <div class="mb-3">
+                                <strong><i class="fas fa-users me-2 text-primary"></i>Party Size:</strong>
+                                {{ form_data.size }} {{ form_data.size|pluralize:"person,people" }}
+                            </div>
+                            <div class="mb-3">
+                                <strong><i class="fas fa-user me-2 text-primary"></i>Gender:</strong>
+                                {{ form_data.sex }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <strong><i class="fas fa-smoking me-2 text-primary"></i>Smoker:</strong>
+                                {{ form_data.smoker }}
+                            </div>
+                            <div class="mb-3">
+                                <strong><i class="fas fa-calendar-day me-2 text-primary"></i>Day:</strong>
+                                {{ form_data.day }}
+                            </div>
+                            <div class="mb-3">
+                                <strong><i class="fas fa-clock me-2 text-primary"></i>Meal Time:</strong>
+                                {{ form_data.time }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <div class="row text-center">
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded">
+                                <h4 class="text-success">${{ form_data.total_bill }}</h4>
+                                <small class="text-muted">Original Bill</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded">
+                                <h4 class="text-primary">${{ prediction.tip_amount }}</h4>
+                                <small class="text-muted">Suggested Tip</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded">
+                                <h4 class="text-info">${{ form_data.total_bill|add:prediction.tip_amount|floatformat:2 }}</h4>
+                                <small class="text-muted">Total Amount</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="{% url 'ml_app:predict' %}" class="btn btn-primary me-3">
+                        <i class="fas fa-redo me-2"></i>
+                        Make Another Prediction
+                    </a>
+                    <a href="{% url 'ml_app:home' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-home me-2"></i>
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        {% else %}
+        
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h2 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-3"></i>
+                    Prediction Error
+                </h2>
+            </div>
+            <div class="card-body text-center p-4">
+                <div class="mb-4">
+                    <i class="fas fa-times-circle fa-4x text-danger"></i>
+                </div>
+                <h4>Unable to Generate Prediction</h4>
+                <p class="text-muted">There was an issue processing your request. Please try again.</p>
+                
+                <div class="mt-4">
+                    <a href="{% url 'ml_app:predict' %}" class="btn btn-primary me-3">
+                        <i class="fas fa-redo me-2"></i>
+                        Try Again
+                    </a>
+                    <a href="{% url 'ml_app:home' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-2"></i>
+                        Go to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        {% endif %}
+    </div>
+</div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Add some celebration animation for successful predictions
+document.addEventListener('DOMContentLoaded', function() {
+    const predictionResult = document.querySelector('.prediction-result');
+    if (predictionResult) {
+        predictionResult.style.opacity = '0';
+        predictionResult.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            predictionResult.style.transition = 'all 0.5s ease';
+            predictionResult.style.opacity = '1';
+            predictionResult.style.transform = 'translateY(0)';
+        }, 100);
+    }
+});
+</script>
+
+<style>
+    .predict-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        margin-top: -2rem;
+        padding-top: 4rem;
+    }
+    
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: "›";
+        color: rgba(255, 255, 255, 0.7);
+    }
+    
+    .breadcrumb-item a {
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+    
+    .breadcrumb-item a:hover {
+        color: #fff !important;
+    }
+    
+    .card {
+        margin-top: -2rem;
+        position: relative;
+        z-index: 10;
+    }
+</style>
+{% endblock %}
